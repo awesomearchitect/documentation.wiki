@@ -3,8 +3,27 @@
 本教程假设你刚开始学习,没有任何经验,也没有Kafka或Zookeeper的资料。
 
 * 第一步: 下载源码
-[下载](https://www.apache.org/dyn/closer.cgi?path=/kafka/0.8.2.0/kafka_2.10-0.8.2.0.tgz)0.8.2.0发行版并解压。
 
+[下载](https://www.apache.org/dyn/closer.cgi?path=/kafka/0.8.2.0/kafka_2.10-0.8.2.0.tgz)0.8.2.0发行版并解压。
+```
+> tar -xzf kafka_2.10-0.8.2.0.tgz
+> cd kafka_2.10-0.8.2.0
+```
+* 第二步: 启动服务器
+
+
+```
+> bin/zookeeper-server-start.sh config/zookeeper.properties
+[2013-04-22 15:01:37,495] INFO Reading configuration from: config/zookeeper.properties (org.apache.zookeeper.server.quorum.QuorumPeerConfig)
+...
+```
+现在启动Kafka服务器：
+```
+> bin/kafka-server-start.sh config/server.properties
+[2013-04-22 15:01:47,028] INFO Verifying properties (kafka.utils.VerifiableProperties)
+[2013-04-22 15:01:47,051] INFO Property socket.send.buffer.bytes is overridden to 1048576 (kafka.utils.VerifiableProperties)
+...
+```
 
 ## 1.4 生态系统
 
