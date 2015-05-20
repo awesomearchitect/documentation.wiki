@@ -20,6 +20,15 @@ Kafka是一个分布式的、带分片（partitioned）和副本（replicated）
 
 客户端和服务器之间的通信，使用一种简单的、高性能的、语言中立的TCP协议。我们（译者注：指官方）提供了Kafka的Java客户端，不过存在许多语言的客户端（译者注：详见[这里](https://cwiki.apache.org/confluence/display/KAFKA/Clients)）。
 
+#### Topic和日志
+让我们首先深入到Kafka提供的高层抽象 - topic。
+
+一个topic是所发布消息的类别或者消息流名称。对于每个topic，Kafka集群维护一个经过分片的日志，就像这样：
+
+![log anatomy](http://kafka.apache.org/images/log_anatomy.png)
+
+每个分片是一个有序的、不可变的消息序列，并且不断追加（append）消息，所以本质上也就是一个提交日志（commit log）。
+
 ### 1.2 用例
 
 ### 1.3 快速上手
