@@ -24,6 +24,20 @@ Kafka使用了ZooKeeper，因此如果你还没有准备它的话，需要首先
 ...
 ```
 
+* 第三步: 创建Topic
+让我们创建一个名为"test"的单分区和仅仅有一个副本的Topic:
+```
+> bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic test
+```
+如果我们运行topic列表命令，我们马上就能看到这个Topic:
+```
+> bin/kafka-topics.sh --list --zookeeper localhost:2181
+test
+```
+另外，代替手动创建主题，你还可以配置你的经纪人（broker）来自动创建一个不存在的Topic，这时一个不存在的Topic就被发布了。
+Alternatively, instead of manually creating topics you can also configure your brokers to auto-create topics when a non-existent topic is published to.
+
+
 ## 1.4 生态系统
 
 ## 1.5 升级
