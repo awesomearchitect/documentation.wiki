@@ -4,13 +4,13 @@
 
 * 第一步: 下载源码
 
-[下载](https://www.apache.org/dyn/closer.cgi?path=/kafka/0.8.2.0/kafka_2.10-0.8.2.0.tgz)0.8.2.0发行版并解压。
+  [下载](https://www.apache.org/dyn/closer.cgi?path=/kafka/0.8.2.0/kafka_2.10-0.8.2.0.tgz)0.8.2.0发行版并解压。
 ```
 > tar -xzf kafka_2.10-0.8.2.0.tgz
 > cd kafka_2.10-0.8.2.0
 ```
 * 第二步: 启动服务器
-
+Kafka使用了ZooKeeper，因此如果你还没有准备它的话，需要首先启动一个ZooKeeper服务器。你可以使用Kafka提供的方便的脚本包来得到一个快捷的单节点ZooKeeper实例。
 
 ```
 > bin/zookeeper-server-start.sh config/zookeeper.properties
