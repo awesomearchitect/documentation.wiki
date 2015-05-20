@@ -19,3 +19,79 @@ Kafka是一个分布式的、带分片（partitioned）和副本（replicated）
 ![producer and consumer](http://kafka.apache.org/images/producer_consumer.png)
 
 客户端和服务器之间的通信，使用一种简单的、高性能的、语言中立的TCP协议。我们（译者注：指官方）提供了Kafka的Java客户端，不过存在许多语言的客户端（译者注：详见[这里](https://cwiki.apache.org/confluence/display/KAFKA/Clients)）。
+
+### 1.2 用例
+
+### 1.3 快速上手
+
+### 1.4 生态系统
+
+### 1.5 升级
+
+## 2. API
+
+### 2.1 Producer API
+
+### 2.2 高层Consumer API
+
+### 2.3 简单Consumer API
+
+### 2.4 Kafka Hadoop Comsumer API
+
+## 3.配置
+
+### 3.1 Broker配置
+
+### 3.2 Consumer配置
+
+### 3.3 Producer配置
+
+### 3.4 新Producer配置
+
+## 4. 设计
+
+### 4.1 动机
+
+### 4.2 持久化
+
+### 4.3 效率
+
+### 4.4 Producer
+
+### 4.5 Consumer
+
+### 4.6 消息传递语义（Message Delivery Semantics）
+
+### 4.7 副本（Replication）
+
+### 4.8 日志压紧（Compaction）
+
+## 5. 实现
+
+### 5.1 API设计
+
+### 5.2 网络层
+
+### 5.3 消息
+
+### 5.4 消息格式
+
+### 5.5 日志
+
+### 5.6 分布
+
+## 6. 运营
+
+### 6.1 Kafka的基本运营
+
+### 6.2 数据中心
+
+### 6.3 重要的配置
+
+### 6.4 Java版本
+
+### 6.5 硬件和操作系统
+
+### 6.6 监控
+
+### 6.7 ZooKeeper
