@@ -63,7 +63,13 @@ This is another message
 So far we have been running against a single broker, but that's no fun. For Kafka, a single broker is just a cluster of size one, so nothing much changes other than starting a few more broker instances. But just to get feel for it, let's expand our cluster to three nodes (still all on our local machine).
 到目前为止我们反对运行一个单一的broker，那没有什么乐趣。对于Kafka，一个单一的broker只是仅有1个节点的集群，与其他有多个broker的集群相比没有什么变化。仅仅是为了感受它，让我们扩大我们的集群到三个节点（仍然是我们本地机器）。
 
+First we make a config file for each of the brokers:
+首先，我们为每个broker创建一个配置文件：
 
+```
+> cp config/server.properties config/server-1.properties 
+> cp config/server.properties config/server-2.properties
+```
 
 
 
