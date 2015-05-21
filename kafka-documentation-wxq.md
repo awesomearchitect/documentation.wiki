@@ -168,4 +168,4 @@ my test message 2
 0.8.1版本完全兼容0.8。升级能够通过简单的替换操作（bringing it down）依次完成一个broker，更新代码，并重新启动它。
 * **从0.7升级**
 
-在0.8版本中添加了副本，也是我们第一个向后兼容的版本：API做了重大的改变，ZooKeeper的数据结构，协议，和配置。从0.7升级到0.8.x 需要迁移的专用工具。这种迁移可以做到不停机。
+在0.8版本中添加了副本，也是我们第一个向后兼容的版本：API做了重大的改变，ZooKeeper的数据结构，协议，和配置。从0.7升级到0.8.x 需要迁移的[专用工具](https://cwiki.apache.org/confluence/display/KAFKA/Migrating+from+0.7+to+0.8)。这种迁移可以做到不停机。
