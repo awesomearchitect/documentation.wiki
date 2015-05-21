@@ -160,7 +160,6 @@ my test message 2
 有太多的工具，它们整合了Kafka以外的主要分布。生态系统的页面列出了很多，包括数据流处理系统，Hadoop的集成，监控，和部署工具。
 
 ## 1.5 升级
-The upgrade can be done one broker at a time by simply bringing it down, updating the code, and restarting it.
 * **从0.8.1升级到 0.8.2.0**
 
 0.8.2.0完全兼容0.8.1，升级能够通过简单的替换操作（bringing it down）依次完成一个broker，更新代码，并重新启动它。
