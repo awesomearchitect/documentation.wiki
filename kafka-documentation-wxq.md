@@ -47,7 +47,7 @@ This is a message
 This is another message
 ```
 
-#### 第五步:启动一个消费者
+#### 第五步:启动一个Consumer
 Kafka也有一个命令行消费者，它将消息转储到标准输出。
 
 ```
@@ -61,7 +61,7 @@ This is another message
 
 #### 第六步：配置一个多broker集群
 So far we have been running against a single broker, but that's no fun. For Kafka, a single broker is just a cluster of size one, so nothing much changes other than starting a few more broker instances. But just to get feel for it, let's expand our cluster to three nodes (still all on our local machine).
-到目前为止我们反对运行一个单一的broker，那没有什么乐趣。对于Kafka，一个单一的broker只是仅有1个节点的集群，与其他有多个broker的集群相比没有什么变化。仅仅是为了感受它，让我们扩大我们的集群到三个节点（仍然是我们本地机器）。
+到目前为止我们反对运行一个单一的broker，那没有什么乐趣。对于Kafka，一个单一的broker只是仅有1个节点的集群，与其他有多个broker的集群相比没有什么变化。但为了感受它，让我们扩大我们的集群到三个节点（仍然运行在我们本地机器上）。
 
 首先，我们为每个broker创建一个配置文件：
 
@@ -70,7 +70,7 @@ So far we have been running against a single broker, but that's no fun. For Kafk
 > cp config/server.properties config/server-2.properties
 ```
 
-现在编辑这些新建文件并这是下面的配置信息：
+现在按下面的配置信息编辑这些文件：
 
 ```
 config/server-1.properties:
@@ -83,6 +83,36 @@ config/server-2.properties:
     port=9094
     log.dir=/tmp/kafka-logs-2
 ```
+broker.id属性在集群中各节点是唯一的和永久的标识。
+We have to override the port and log directory only because we are running these all on the same machine and we want to keep the brokers from all trying to register on the same port or overwrite each others data.
+我们必须重写端口和日志目录，只是因为我们在相同的机器上运行它们，我们想要保持所有试图通过相同的端口注册或者覆盖彼此数据的这些brokers。
+
+我们之前已经启动了Zookeeper和我们的单节点，因此我们之需要启动这两个新节点：
+```
+> bin/kafka-server-start.sh config/server-1.properties &
+...
+> bin/kafka-server-start.sh config/server-2.properties &
+...
+```
+现在创建一个有三个副本的新的Topic：
+```
+> bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 3 --partitions 1 --topic my-replicated-topic
+```
+好，现在我们有一个集群，我们怎么能知道哪个broker在做什么？可以运行“describe topics”命令看一下：
+```
+> bin/kafka-topics.sh --describe --zookeeper localhost:2181 --topic my-replicated-topic
+Topic:my-replicated-topic	PartitionCount:1	ReplicationFactor:3	Configs:
+	Topic: my-replicated-topic	Partition: 0	Leader: 1	Replicas: 1,2,0	Isr: 1,2,0
+```
+Here is an explanation of output. The first line gives a summary of all the partitions, each additional line gives information about one partition. Since we have only one partition for this topic there is only one line.
+这是一个说明的输出。第一行给出所有分区的一个概要，每一行提供了有关一个分区的信息。既然我们对这个Topic只有一个分区那么就只有一行。
+```
+"leader" is the node responsible for all reads and writes for the given partition. Each node will be the leader for a randomly selected portion of the partitions.
+"replicas" is the list of nodes that replicate the log for this partition regardless of whether they are the leader or even if they are currently alive.
+"isr" is the set of "in-sync" replicas. This is the subset of the replicas list that is currently alive and caught-up to the leader.
+```
+
+
 
 
 ## 1.4 生态系统
