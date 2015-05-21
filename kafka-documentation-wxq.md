@@ -104,16 +104,57 @@ We have to override the port and log directory only because we are running these
 Topic:my-replicated-topic	PartitionCount:1	ReplicationFactor:3	Configs:
 	Topic: my-replicated-topic	Partition: 0	Leader: 1	Replicas: 1,2,0	Isr: 1,2,0
 ```
-Here is an explanation of output. The first line gives a summary of all the partitions, each additional line gives information about one partition. Since we have only one partition for this topic there is only one line.
-这是一个说明的输出。第一行给出所有分区的一个概要，每一行提供了有关一个分区的信息。既然我们对这个Topic只有一个分区那么就只有一行。
+这是一个Topic说明的输出。第一行给出所有分区的一个概要，每一行提供了有关一个分区的信息。既然我们对这个Topic只有一个分区那么就只有一行。
 ```
 "leader" is the node responsible for all reads and writes for the given partition. Each node will be the leader for a randomly selected portion of the partitions.
 "replicas" is the list of nodes that replicate the log for this partition regardless of whether they are the leader or even if they are currently alive.
 "isr" is the set of "in-sync" replicas. This is the subset of the replicas list that is currently alive and caught-up to the leader.
 ```
 
-
-
+请注意，在我的例子中，节点1为Topic的唯一分区的leader。
+我们可以在原来创建的Topic上运行相同的命令：
+```
+> bin/kafka-topics.sh --describe --zookeeper localhost:2181 --topic test
+Topic:test	PartitionCount:1	ReplicationFactor:1	Configs:
+	Topic: test	Partition: 0	Leader: 0	Replicas: 0	Isr: 0
+```
+因此那没有什么惊喜-原来的Topic没有副本，在服务器0上，当我们创建它时，它仅仅是我们集群中的服务器。
+让我们发布一些消息到我们的新的Topic：
+```
+> bin/kafka-console-producer.sh --broker-list localhost:9092 --topic my-replicated-topic
+...
+my test message 1
+my test message 2
+^C
+```
+现在让我们消费这些消息：
+```
+> bin/kafka-console-consumer.sh --zookeeper localhost:2181 --from-beginning --topic my-replicated-topic
+...
+my test message 1
+my test message 2
+^C
+```
+现在让我们测试容错。Broker 1担当leader的角色，让我们杀了它：
+```
+> ps | grep server-1.properties
+7564 ttys002    0:15.91 /System/Library/Frameworks/JavaVM.framework/Versions/1.6/Home/bin/java...
+> kill -9 7564
+```
+领导者被换成了从节点中的一个，并且节点1不再同步副本集：
+```
+> bin/kafka-topics.sh --describe --zookeeper localhost:2181 --topic my-replicated-topic
+Topic:my-replicated-topic	PartitionCount:1	ReplicationFactor:3	Configs:
+	Topic: my-replicated-topic	Partition: 0	Leader: 2	Replicas: 1,2,0	Isr: 2,0
+```
+但消息仍然可以被消费的，即使原来写入的leader已经宕掉：
+```
+> bin/kafka-console-consumer.sh --zookeeper localhost:2181 --from-beginning --topic my-replicated-topic
+...
+my test message 1
+my test message 2
+^C
+```
 
 ## 1.4 生态系统
 
