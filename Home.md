@@ -1,1 +1,10 @@
-Welcome to the documentation wiki!
+我们的终极目标是成为令人敬仰的架构师（awesome architect），并积极参与技术布道（Evangelist）。
+
+无论是企业应用还是互联网应用，架构都至关重要。这个Wiki用于促进架构相关方法、工具和技术的学习、交流和传播。我们重点关注：
+
+* 架构风格和模式：SOA、REST、Microservice
+* 质量属性（非功能性需求）：性能和可伸缩性、可用性和可恢复性、安全性、演进，等等
+* JVM平台（Java SE、Java EE、开源）
+* 大数据技术（Hadoop、SQL&NoSQL、流式处理、机器学习，等等）
+
+我们正在路上...
