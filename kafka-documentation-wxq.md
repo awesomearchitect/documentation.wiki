@@ -10,8 +10,7 @@
 > cd kafka_2.10-0.8.2.0
 ```
 #### 第二步: 启动服务器
-Kafka使用了ZooKeeper，因此如果你还没有准备它的话，需要首先启动一个ZooKeeper服务器。你可以使用跟Kafka封装在一起的方便的
-脚本来获得一个单节点的ZooKeeper实例。
+Kafka使用了ZooKeeper，因此如果你还没有准备它的话，需要首先启动一个ZooKeeper服务器。你可以使用跟Kafka封装在一起的方便的脚本来获得一个单节点的ZooKeeper实例。
 ```
 > bin/zookeeper-server-start.sh config/zookeeper.properties
 [2013-04-22 15:01:37,495] INFO Reading configuration from: config/zookeeper.properties (org.apache.zookeeper.server.quorum.QuorumPeerConfig)
