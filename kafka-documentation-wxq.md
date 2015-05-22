@@ -38,7 +38,7 @@ test
 
 #### 第四步：发送一些消息
 Kafka用命令行客户端作为输入，从一个文件或标准输入，并发送消息到Kafka集群。默认情况下,每一行将作为一个单独的消息被发送。
-运行生产者,然后输入几条消息到控制台发送到服务器。
+运行producer脚本,然后输入几条消息到控制台发送到服务器。
 
 ```
 > bin/kafka-console-producer.sh --broker-list localhost:9092 --topic test 
