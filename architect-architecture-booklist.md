@@ -9,7 +9,7 @@
 
 好文章：
 
-* Are you a software architect? Simon Brown. 英文原版：http://www.infoq.com/articles/brown-are-you-a-software-architect中文翻译见：http://www.infoq.com/cn/articles/brown-are-you-a-software-architect/。从实战的角度，很清晰的说明了架构师这一角色，比空洞无物的教科书好太多了。
+* Are you a software architect? Simon Brown. 英文原版：http://www.infoq.com/articles/brown-are-you-a-software-architect 。中文翻译见：http://www.infoq.com/cn/articles/brown-are-you-a-software-architect/ 。从实战的角度，很清晰的说明了架构师这一角色，比空洞无物的教科书好太多了。
 
 ## 架构模式
 * Patterns of Enterprise Application Architecture by Martin Fowler (Nov 15, 2002)。Amazon评分4.4，来自87个读者。中文版已出版，《企业应用架构模式》。
