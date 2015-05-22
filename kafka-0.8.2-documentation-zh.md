@@ -187,6 +187,15 @@ Kafka通过重复出现的消息组来支持这种压缩。一批消息可以成
 Kafka支持GZIP和Snappy压缩协议。更多关于压缩的信息参见[这里](https://cwiki.apache.org/confluence/display/KAFKA/Compression)。
 
 ### 4.4 Producer
+#### 负载均衡
+Producer直接把数据发送给某个broker，没有任何中间的路由层，而这个broker就是分片的leader。为了帮助producer完成这个事情，任何时候，任何Kafka节点都可以回答元数据请求，比如哪些服务器是alive的，topic分片的leader在哪里，使得producer能够将请求发送到合适的服务器。
+
+客户端控制消息发布到哪个分片。可以是随机的，实现随机的负载均衡，或者可以采用语义分片函数（semantic partitioning function）。我们暴露的用于语义分片的接口，允许用户指定一个用于分片的key，然后对key进行hash得到一个分片（如果需要的话，也可以重写这个分片函数）。比如说，如果所选的key是用户id，那么指定用户的所有数据将会发送到同一个分片。这也使得consumer可以作局部假设（locality assumptions）。我们明确采用了这种设计，这样的分片方式使得consumer可以进行局部敏感（locality-sensitive）处理。
+
+#### 异步发送
+批量处理（Batching）是效率的主要驱动力之一。为了实现批量处理，Kafka的producer会试着将数据累积在内存中，并在一个请求中发送较大的一批数据。批量处理的设置，可以是累积不超过一定数量的消息，或者等待不超过某个延迟上限（比如说64KB或者10ms）。这使得可以累积更多的字节再发送，对服务器也意味着较少次数、而每次较大数据量的IO操作。这种缓冲处理（buffering）是可配置的，这提供了一种机制，用少许的额外的延迟来换取更好的吞吐量。
+
+关于producer的配置和API的详细信息可以参见本文档的相关部分。
 
 ### 4.5 Consumer
 
