@@ -75,7 +75,7 @@ Kafka仅仅提供一个partition内消息的全序关系（total order），一�
 
 关于这些保证的更多细节见后文说明Kafka设计的部分。
 
-## 1.2 用例
+### 1.2 用例
 
 
 ### 1.3 快速上手
@@ -245,10 +245,6 @@ my test message 2
 
 在0.8版本中添加了副本，也是我们第一个向后兼容的版本：API做了重大的改变，ZooKeeper的数据结构，协议和配置。
 从0.7升级到0.8.x 需要迁移的[专用工具](https://cwiki.apache.org/confluence/display/KAFKA/Migrating+from+0.7+to+0.8)。这种迁移可以做到不停机。
-
-### 1.4 生态系统
-
-### 1.5 升级
 
 ## 2. API
 
