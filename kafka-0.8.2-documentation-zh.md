@@ -198,6 +198,16 @@ Producer直接把数据发送给某个broker，没有任何中间的路由层，
 关于producer的配置和API的详细信息可以参见本文档的相关部分。
 
 ### 4.5 Consumer
+Kafka的consumer给broker发送fetch请求，该broker是它想要消费的分片的leader。consumer在每个请求中都会指定日志的偏移量，随后接收到从该位置开始一块日志。这样，consumer对这个位置有很大的控制权，如果需要的话，它可以回转这个偏移量以重新消费数据。
+
+#### 推还是拉（Push vs. pull）
+一开始我们就考虑的一个问题是，是应该让consumer从broker拉取数据呢，还是让broker把数据推送给consumer。就这个问题而言，Kafka沿用一种比较传统的设计，是大多数消息系统所采用，producer将数据推送到broker，consumer从broker拉取数据。有些以日志为中心（logging-centric）的系统，比如说Scribe和Apache Flume采用一种非常不同的基于推送的路线，数据被不断往下游推送。两种方法都有利有弊。然后，基于推送的系统要处理多种consumer是比较困难的，因为broker控制数据传输时的速度。通常目标是让consumer能够以尽可能快的速度消费数据；但是不幸的是，基于推送的系统中，这意味着当消费速度落后于生产速度时（本质上就是一个拒绝服务攻击，a denial of service attack），consumer会被淹没（overwhelmed）。基于拉取的系统有更好的特性，consumer就落后着，等可能的时候再赶上来。这个问题也可以通过某种后退协议（backoff protocol）进行减轻，consumer会指示说他被淹没了，但是怎么调整传输速度使得能充分利用消费者（但不过分利用），比看起来要微妙得多。根据之前我们试着用这种方式构建系统的经验，我们决定采用比较传统的拉取模型。
+
+基于拉取的系统的另一个优势是，这导致往consumer发送数据时采用激进的批量处理的方式。一个基于推的系统，要么立即发送一个请求，要么累积更多的数据，然后不管下游的consumer是否有能力立即消费直接发送给consumer。如果为低延迟做了调优，这会导致每次只发送一条消息而只是被缓冲起来，这是一种浪费。基于拉取的设计则可以修复这个问题，consumer总是从日志中拉取当前位置后所有可用的消息（或者配置的最大值）。获得了理想的批量处理，却不会引入不必要的延迟。
+
+#### 消费者的位置（Consumer Position）
+
+#### 离线数据的加载（Offline Data Load）
 
 ### 4.6 消息传递语义（Message Delivery Semantics）
 
