@@ -414,6 +414,15 @@ Kakfa用不同的方式处理这个问题。topic被分割为一组保持全序�
 就Hadoop这一场景而言，我们可以将负载分割成1个node/topic/partition的组合对应为1个map任务，从而将数据加载并行化。由Hadoop提供任务管理，失败的任务可以重新开始，因为会从原来的位置开始，所以不存在重复数据的危险。
 
 ### 4.6 消息传递语义（Message Delivery Semantics）
+既然我们了解了producer和consumer是如何工作的，让我们讨论一下Kafka所提供的在producer和consumer之间的语义保证。很明显，能够提供多种可能的消息传递语义：
+
+* 至多一次（At most once）：消息可能会丢失，但是不会被重复传递。
+* 至少一次（At least once）：消息从不丢失，但是可能会被重复传递。
+* 刚好一次（Exactly once）：这是人们真正需要的，每条消息被传递一次并且只传递一次。
+
+值得一提的是，这可以分解为两个问题：发布消息的持久性保证，和消费消息时的保证。
+
+许多系统声称提供刚好一次传递语义，但是要看仔细了，这些声明大多是误导人的（也就是说，它们无法应对consumer或者producer发生故障的情况，或者有多个消费者进程的情况，或者写到磁盘上的数据可能会丢失的情况）。
 
 ### 4.7 副本（Replication）
 
@@ -439,11 +448,89 @@ Kakfa用不同的方式处理这个问题。topic被分割为一组保持全序�
 
 ### 6.2 数据中心
 
-### 6.3 重要的配置
+### 6.3 Kafka的配置
+#### 重要的服务器配置
+
+#### 重要的客户端配置
+producer最重要的配置控制着：
+
+* compression
+* sync vs async production
+* batch size (for async producers)
+
+consumer最重要的配置是fetch size。
+
+所有的配置都记录在配置这一部分。
+
+#### 一份生产环境的服务器配置
+下面是我们的生产环境服务器的配置
+
+```
+# Replication configurations
+num.replica.fetchers=4
+replica.fetch.max.bytes=1048576
+replica.fetch.wait.max.ms=500
+replica.high.watermark.checkpoint.interval.ms=5000
+replica.socket.timeout.ms=30000
+replica.socket.receive.buffer.bytes=65536
+replica.lag.time.max.ms=10000
+replica.lag.max.messages=4000
+
+controller.socket.timeout.ms=30000
+controller.message.queue.size=10
+
+# Log configuration
+num.partitions=8
+message.max.bytes=1000000
+auto.create.topics.enable=true
+log.index.interval.bytes=4096
+log.index.size.max.bytes=10485760
+log.retention.hours=168
+log.flush.interval.ms=10000
+log.flush.interval.messages=20000
+log.flush.scheduler.interval.ms=2000
+log.roll.hours=168
+log.retention.check.interval.ms=300000
+log.segment.bytes=1073741824
+
+# ZK configuration
+zookeeper.connection.timeout.ms=6000
+zookeeper.sync.time.ms=2000
+
+# Socket server configuration
+num.io.threads=8
+num.network.threads=8
+socket.request.max.bytes=104857600
+socket.receive.buffer.bytes=1048576
+socket.send.buffer.bytes=1048576
+queued.max.requests=16
+fetch.purgatory.purge.interval.requests=100
+producer.purgatory.purge.interval.requests=100
+```
+
+我们客户端的配置随着应用场景的不同有较大的变化。
 
 ### 6.4 Java版本
+我们目前运行JDK 1.7 u51，我们切换到了G1 collector。如果你这么做的话（我们强烈推荐），请确保使用u51。我们测试了u21，我们发现了这个版本的GC实现有一些问题。我们进行了如下的调优：
+
+```
+-Xms4g -Xmx4g -XX:PermSize=48m -XX:MaxPermSize=48m -XX:+UseG1GC
+-XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35
+```
+
+作为参考，LinkedIn峰值时最忙的一个集群的统计数据如下：15 brokers、15.5k partitions (replication factor 2)、400k messages/sec in、70 MB/sec inbound、400 MB/sec+ outbound。这个调优似乎很激进，但是这个集群所有的brokers，90%情况下GC暂停时间（pause time）大约是21ms，每秒进行的young GC小于1。
 
 ### 6.5 硬件和操作系统
+
+#### 操作系统
+
+#### 磁盘和文件系统
+
+#### 应用和操作系统刷写（flush）管理
+
+#### 理解Linux操作系统的刷写行为
+
+#### Ext4注意点
 
 ### 6.6 监控
 
